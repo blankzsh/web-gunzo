@@ -7,8 +7,42 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 	<meta name="theme-color" content="#202c3c">
 	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="mobile-web-app-capable" content="yes">
 	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-	<title>GUNZO FACES</title>
+    <meta name="description" content="GUNZO FACES 头像生成器 - 用于足球经理FM系列游戏的在线头像制作工具，支持自定义姓名、国籍、潜力、滤镜和颜色，一键生成高质量球员头像并下载。">
+    <meta name="keywords" content="FM头像生成器, GUNZO FACES, 足球经理头像, FM24头像, 球员头像制作, 在线头像编辑器, FM球员脸型">
+	<link rel="icon" href="./favicon.ico"></link>
+    <!-- PWA 配置 -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#202c3c">
+    
+    <!-- PWA Icons -->
+    <link rel="icon" href="./icons/icon-48x48.png" sizes="48x48">
+    <link rel="icon" href="./icons/icon-72x72.png" sizes="72x72">
+    <link rel="icon" href="./icons/icon-96x96.png" sizes="96x96">
+    <link rel="icon" href="./icons/icon-144x144.png" sizes="144x144">
+    <link rel="icon" href="./icons/icon-168x168.png" sizes="168x168">
+    <link rel="icon" href="./icons/icon-192x192.png" sizes="192x192">
+    <link rel="icon" href="./icons/icon-512x512.png" sizes="512x512">
+    
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="./icons/icon-192x192.png">
+
+    <!-- Open Graph (社交媒体分享) -->
+    <meta property="og:title" content="GUNZO FACES - FM头像生成器 V24.1">
+    <meta property="og:description" content="免费在线制作适用于《足球经理FM》系列的球员头像，支持潜力设置、滤镜调整、字体颜色自定义等功能。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://faces.currso.com">
+    <meta property="og:image" content="https://faces,currso.com/images/preview.jpg">
+    <meta property="og:site_name" content="GUNZO FACES">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GUNZO FACES - FM头像生成器 V24.1">
+    <meta name="twitter:description" content="免费在线制作适用于《足球经理FM》系列的球员头像，支持潜力设置、滤镜调整、字体颜色自定义等功能。">
+    <meta name="twitter:image" content="https://faces.currso.com/images/preview.jpg">
+
+	<title>GUNZO FACES - FM头像生成器 | 足球经理FM24球员头像在线制作工具</title>
 	<link rel="stylesheet" type="text/css" href="src/jquery.dataTables.min.css">
 	<link rel="stylesheet" type="text/css" href="src/style.css">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
@@ -16,23 +50,88 @@
 	<script src="dist/jquery.cropit.js"></script>
 	<script type="text/javascript" src="src/jquery.dataTables.min.js"></script>
 	<!-- <script type="text/javascript" src="src/data.js"></script> -->
-	<script src="https://cdn.bootcss.com/FileSaver.js/1.3.8/FileSaver.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/1.3.8/FileSaver.min.js"></script>
 	<script type="text/javascript" src="src/style.js"></script>
 	<script type="text/javascript" src="src/dataop.js"></script>
 	<script src="src/save.js"></script>
+	<script async src="https://0198cba8-c4dc-7e63-9ec3-0a965b1cf972.ustat1.com/ustat.js"></script>
+    <script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "GUNZO FACES",
+  "url": "https://faces.currso.com",
+  "description": "在线生成适用于足球经理（FM）系列游戏的球员头像。",
+  "applicationCategory": "Game Application",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY",
+    "availability": "https://schema.org/InStock"
+  },
+  "provider": {
+    "@type": "Organization",
+    "name": "Mr.Potato",
+    "url": "http://mrpotato.tistory.com"
+  },
+  "featureList": "支持自定义头像、潜力设置、滤镜、字体颜色、背带风格"
+}
+</script>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="preconnect" href="https://cdn.bootcss.com">
 
 </head>
 
 <body>
+
+	<style>
+		/* 拖拽上传区域样式 */
+		.drop-zone {
+			border: 2px dashed #ccc;
+			border-radius: 8px;
+			padding: 20px;
+			text-align: center;
+			background-color: rgba(255, 255, 255, 0.1);
+			transition: all 0.3s ease;
+			position: relative;
+			margin-bottom: 15px;
+		}
+		
+		.drop-zone.drag-over {
+			border-color: #007bff;
+			background-color: rgba(0, 123, 255, 0.1);
+			transform: scale(1.02);
+		}
+		
+		.drop-text {
+			margin-top: 10px;
+			color: #ccc;
+			font-size: 14px;
+		}
+		
+		.upload-section {
+			width: 100%;
+		}
+		
+		.credits span {
+			margin-left: 20px;
+			color: #fff;
+		}
+	</style>
+
+
 	<header>
 		<div class="brand">
 			<a href="http://flayus.net"><img src="filter/flayus.svg" alt="Flayus Logo" height="60"></a>
-			<h1>GZ生成器 <span>V24</span></h1>
+			<h1>GZ生成器 <span>V24.1</span></h1>
 		</div>
 		<div class="credits">
 			<span>制作 <a href="http://mrpotato.tistory.com">Mr.Potato</a></span>
 			<span>感谢 <a href="http://fmgunzo.tistory.com">FMGUNZO</a></span>
-			<span>汉化 <a href="https://houi.cn">卡尔纳斯</a></span>
+			<span>汉化/二改 <a href="https://blog.currso.com">Toni·Wang</a></span>
+			<span>下载 <a href="https://playgm.cc/thread-971821-1-1.html" target="_blank">本地版</a></span>
+			
 		</div>
 	</header>
 
@@ -60,11 +159,14 @@
 			<div class="image-editor mobile-section active" id="edit-section">
 				<div class="upload-controls">
 					<div class="upload-section">
-						<label for="image-input" class="upload-btn">
-							<i class="fas fa-cloud-upload-alt"></i> 选择图片
-						</label>
-						<input type="file" class="cropit-image-input" id="image-input">
-						<input type="hidden" id="image-filename">
+						<div class="drop-zone" id="drop-zone">
+							<label for="image-input" class="upload-btn">
+								<i class="fas fa-cloud-upload-alt"></i> 选择图片
+							</label>
+							<p class="drop-text">或将图片拖放到此处</p>
+							<input type="file" class="cropit-image-input" id="image-input">
+							<input type="hidden" id="image-filename">
+						</div>
 					</div>
 					<div class="edit-controls">
 						<button class="btn small rotate-ccw-btn"><i class="fas fa-undo"></i></button>
@@ -97,12 +199,12 @@
 			<div class="editor-form mobile-section" id="form-section">
 				<div class="form-group">
 					<label for="firstname">球员名称</label>
-					<input type="text" id="firstname" value="Mr.Potato" class="form-control">
+					<input type="text" id="firstname" value="Mr.Toni" class="form-control">
 				</div>
 
 				<div class="form-group">
 					<label for="nation">国籍</label>
-					<input type="text" list="nationlist" id="nation" name="nation" value="" class="form-control">
+					<input type="text" list="nationlist" id="nation" name="nation" value="China" class="form-control">
 					<datalist id="nationlist"></datalist>
 				</div>
 
@@ -197,7 +299,7 @@
 
 				<div class="form-group">
 					<label for="madeby">制作者签名</label>
-					<input type="text" id="madeby" value="gzreboot" class="form-control">
+					<input type="text" id="madeby" value="Karnas" class="form-control">
 				</div>
 			</div>
 		</div>
@@ -231,6 +333,19 @@
 	</div>
 
 	<script>
+		// 注册 Service Worker
+		if ('serviceWorker' in navigator) {
+			window.addEventListener('load', function() {
+				navigator.serviceWorker.register('./sw.js')
+				.then(function(registration) {
+					console.log('ServiceWorker registration successful with scope: ', registration.scope);
+				})
+				.catch(function(err) {
+					console.log('ServiceWorker registration failed: ', err);
+				});
+			});
+		}
+
 		// Get the modal
 		var modal = document.getElementById('myModal');
 
@@ -307,6 +422,74 @@
 				downloadBtn.click();
 			});
 		}
+
+		
+		// 拖拽上传功能
+		document.addEventListener('DOMContentLoaded', function() {
+			var dropZone = document.getElementById('drop-zone');
+			var fileInput = document.getElementById('image-input');
+			
+			if(dropZone && fileInput) {
+				// 阻止默认拖放行为
+				['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+					dropZone.addEventListener(eventName, preventDefaults, false);
+					document.body.addEventListener(eventName, preventDefaults, false);
+				});
+				
+				// 高亮显示拖放区域
+				['dragenter', 'dragover'].forEach(eventName => {
+					dropZone.addEventListener(eventName, highlight, false);
+				});
+				
+				// 取消高亮显示
+				['dragleave', 'drop'].forEach(eventName => {
+					dropZone.addEventListener(eventName, unhighlight, false);
+				});
+				
+				// 处理拖放的文件
+				dropZone.addEventListener('drop', handleDrop, false);
+				
+				function preventDefaults(e) {
+					e.preventDefault();
+					e.stopPropagation();
+				}
+				
+				function highlight() {
+					dropZone.classList.add('drag-over');
+				}
+				
+				function unhighlight() {
+					dropZone.classList.remove('drag-over');
+				}
+				
+				function handleDrop(e) {
+					var dt = e.dataTransfer;
+					var files = dt.files;
+					
+					if(files.length > 0) {
+						// 将拖放的文件传递给文件输入
+						fileInput.files = files;
+						
+						// 触发change事件，以便cropit插件处理文件
+						var event = new Event('change', { 'bubbles': true });
+						fileInput.dispatchEvent(event);
+						
+						// 保存文件名
+						if(document.getElementById('image-filename')) {
+							document.getElementById('image-filename').value = files[0].name;
+						}
+						
+						// 如果有保存文件名输入框，也设置默认文件名（不带扩展名）
+						var saveFilenameInput = document.getElementById('save-filename');
+						if(saveFilenameInput) {
+							var fileName = files[0].name;
+							var fileNameWithoutExt = fileName.substring(0, fileName.lastIndexOf('.')) || fileName;
+							saveFilenameInput.value = fileNameWithoutExt;
+						}
+					}
+				}
+			}
+		});
 	</script>
 </body>
 

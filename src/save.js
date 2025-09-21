@@ -14,20 +14,8 @@ document.addEventListener('DOMContentLoaded', function() {
         // 自动提取文件名（不含扩展名）作为默认保存名
         const fileNameWithoutExt = file.name.split('.').slice(0, -1).join('.');
         saveFilenameInput.value = fileNameWithoutExt || 'canvas-image';
-
-        // 读取文件并绘制到 canvas 上
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          const img = new Image();
-          img.crossOrigin = 'anonymous'; // 设置 crossOrigin 属性
-          img.onload = function() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            downloadBtn.disabled = false; // 启用下载按钮
-          };
-          img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
+        
+        // 不再自动绘制到canvas上，等待用户点击"生成头像"按钮
       }
     });
   }
